@@ -67,11 +67,16 @@ export default function History({ clientId }) {
     );
   }
 
+  // Sort sessions by created_at in descending order (newest first)
+  const sortedSessions = [...sessions].sort(
+    (a, b) => new Date(b.created_at) - new Date(a.created_at)
+  );
+
   return (
     <div className="component history-container">
       <h2>Rebalancing History</h2>
       <div className="sessions-list">
-        {sessions.map((session) => (
+        {sortedSessions.map((session) => (
           <div key={session.session_id} className="session-card">
             {/* Card Header */}
             <div className="card-header">

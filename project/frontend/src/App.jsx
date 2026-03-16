@@ -7,6 +7,7 @@ import './App.css';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(0);
+  const [planVersion, setPlanVersion] = useState(0);
   const clientId = 'C001';
 
   const tabs = [
@@ -17,6 +18,12 @@ export default function App() {
   ];
 
   const ActiveComponent = tabs[activeTab].component;
+
+  const activeComponentProps = {
+    clientId,
+    ...(activeTab === 0 && { planVersion }),
+    ...(activeTab === 3 && { onPlanUpdated: () => setPlanVersion((v) => v + 1) })
+  };
 
   return (
     <div className="app-container">
@@ -38,7 +45,7 @@ export default function App() {
         </div>
 
         <div className="tab-content">
-          <ActiveComponent clientId={clientId} />
+          <ActiveComponent {...activeComponentProps} />
         </div>
       </div>
     </div>

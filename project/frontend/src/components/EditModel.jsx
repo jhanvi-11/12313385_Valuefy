@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
 import { getModelFunds, updateModelFunds } from '../api';
 
-export default function EditModel({ clientId }) {
+export default function EditModel({ clientId, onPlanUpdated }) {
   const [funds, setFunds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [saveError, setSaveError] = useState(null);
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     const fetchFunds = async () => {
@@ -74,6 +75,10 @@ export default function EditModel({ clientId }) {
       await updateModelFunds(fundsToUpdate);
 
       setSaveSuccess(true);
+      setSaved(true);
+      if (onPlanUpdated) {
+        onPlanUpdated();
+      }
       setTimeout(() => setSaveSuccess(false), 4000);
     } catch (err) {
       setSaveError(err.response?.data?.error || 'Failed to update plan. Please try again.');

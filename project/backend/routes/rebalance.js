@@ -118,7 +118,11 @@ router.post('/save', (req, res) => {
   const sessionId = transaction();
 
   // Step 3: Return success response
-  res.json({ success: true, sessionId });
+  res.json({ 
+    success: true, 
+    sessionId,
+    netCashNeeded: summary.netCashNeeded
+  });
 });
 
 router.get('/history/:clientId', (req, res) => {

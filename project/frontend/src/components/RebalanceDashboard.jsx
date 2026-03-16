@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react';
 import { calculateRebalance, saveRebalance } from '../api';
 import { formatRupees, formatPct } from '../utils/formatters';
 
-export default function RebalanceDashboard({ clientId }) {
+export default function RebalanceDashboard({ clientId, planVersion }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [saveSuccessMessage, setSaveSuccessMessage] = useState('');
   const [saveError, setSaveError] = useState(null);
   const [saved, setSaved] = useState(false);
 
@@ -27,7 +28,7 @@ export default function RebalanceDashboard({ clientId }) {
     };
 
     fetchRebalance();
-  }, [clientId]);
+  }, [clientId, planVersion]);
 
   const handleSave = async () => {
     try {
@@ -42,6 +43,8 @@ export default function RebalanceDashboard({ clientId }) {
         funds: data.funds
       });
 
+      const successMsg = `✓ Saved — ${formatRupees(data.summary.netCashNeeded)} fresh money needed`;
+      setSaveSuccessMessage(successMsg);
       setSaveSuccess(true);
       setSaved(true);
       setTimeout(() => setSaveSuccess(false), 4000);
@@ -159,7 +162,7 @@ export default function RebalanceDashboard({ clientId }) {
         {/* Alerts */}
         {saveSuccess && (
           <div className="alert alert-success">
-            ✓ Recommendation saved successfully!
+            {saveSuccessMessage}
           </div>
         )}
         {saveError && (
